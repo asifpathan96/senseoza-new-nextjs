@@ -30,29 +30,21 @@ export function ContactCTA() {
           {finalCtaContent.cta}
         </a>
 
-        <div className="glass-hero-divider mt-10 border-t pt-8">
-          <h3 className="font-heading text-lg font-bold text-heading">
-            {finalCtaContent.secondaryTitle}
-          </h3>
-          <p className="mt-2 text-sm text-muted">
-            {finalCtaContent.secondarySubtitle}
-          </p>
-          <p className="mt-4">
-            <a
-              href={`tel:${siteConfig.phone.replace(/\s/g, "")}`}
-              className="font-semibold text-heading hover:underline"
-            >
-              {siteConfig.phone}
-            </a>
-            <span className="mx-2 text-muted">·</span>
-            <a
-              href={`mailto:${siteConfig.email}`}
-              className="font-semibold text-heading hover:underline"
-            >
-              {siteConfig.email}
-            </a>
-          </p>
-        </div>
+        <p className="mt-8 text-sm text-muted">
+          <a
+            href={`tel:${siteConfig.phone.replace(/\s/g, "")}`}
+            className="font-semibold text-heading hover:underline"
+          >
+            {siteConfig.phone}
+          </a>
+          <span className="mx-2">·</span>
+          <a
+            href={`mailto:${siteConfig.email}`}
+            className="font-semibold text-heading hover:underline"
+          >
+            {siteConfig.email}
+          </a>
+        </p>
       </motion.div>
     </section>
   );

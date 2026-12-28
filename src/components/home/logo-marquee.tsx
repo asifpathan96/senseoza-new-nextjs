@@ -23,6 +23,7 @@ function MarqueeRow({
         {loop.map((client, i) => (
           <span
             key={`${client.name}-${i}`}
+            aria-hidden={i >= items.length ? true : undefined}
             className="shrink-0 font-heading text-lg font-semibold tracking-tight text-heading/55 transition hover:text-heading sm:text-xl"
           >
             {client.name}

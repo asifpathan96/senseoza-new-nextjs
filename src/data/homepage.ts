@@ -117,57 +117,73 @@ export const coreServicesContent = {
   label: "What We Do",
   title: "Our Core Services",
   subtitle:
-    "Comprehensive digital marketing solutions designed to accelerate your growth",
+    "Pick one service or the whole growth system. Every engagement is tracked to leads, not likes.",
   items: [
     {
       emoji: "🔎",
-      title: "Search Engine Optimization",
+      title: "SEO Services",
       description:
-        "Dominate search rankings with proven SEO strategies combining technical optimization, content excellence, and authoritative link-building.",
+        "Rank for the searches your buyers actually make: technical fixes, service pages that answer real questions, and local SEO for Google Maps.",
       href: "/services/seo",
     },
     {
-      emoji: "💰",
-      title: "Pay-Per-Click Advertising",
+      emoji: "📣",
+      title: "Meta Ads (Facebook & Instagram)",
       description:
-        "Generate immediate, qualified traffic with expertly managed paid advertising campaigns optimized for maximum ROAS.",
+        "Lead campaigns with instant forms and WhatsApp, judged on cost per qualified lead rather than clicks or reach.",
       href: "/services/ppc-ads",
+    },
+    {
+      emoji: "💰",
+      title: "Google Ads",
+      description:
+        "Search and Performance Max campaigns that reach people already looking for what you sell, with every rupee tracked to an enquiry.",
+      href: "/services/ppc-ads",
+    },
+    {
+      emoji: "🏙️",
+      title: "Real Estate Marketing",
+      description:
+        "Project launches, site-visit campaigns and lead qualification for Pune developers, builders and channel partners.",
+      href: "/real-estate-marketing-pune",
+    },
+    {
+      emoji: "🤖",
+      title: "AI Agents & Automation",
+      description:
+        "AI agents that answer WhatsApp enquiries, follow up on leads and send your reports, so your team spends time on closing.",
+      href: "/services/ai-agents-automation",
+    },
+    {
+      emoji: "🌐",
+      title: "Website Design & Development",
+      description:
+        "Fast, mobile-first websites built to turn visits into calls, WhatsApp chats and form enquiries.",
+      href: "/services/web-design",
     },
     {
       emoji: "📱",
       title: "Social Media Marketing",
       description:
-        "Build a loyal community and drive engagement with strategic social media management that turns followers into customers.",
+        "Reels, carousels and posts planned around the questions your buyers ask, so followers turn into enquiries.",
       href: "/services/social-media",
     },
     {
       emoji: "✍️",
       title: "Content Marketing",
       description:
-        "Attract and convert ideal customers with high-quality content that establishes your authority and drives organic traffic.",
+        "Guides, blogs and videos that answer buyer questions clearly enough to be quoted by Google and AI search.",
       href: "/services/content-marketing",
     },
-    {
-      emoji: "⚡",
-      title: "AI Marketing Automation",
-      description:
-        "Scale your marketing efforts without scaling your team using AI-driven automation tools that personalize experiences.",
-      href: "/services/ai-marketing",
-    },
-    {
-      emoji: "🌐",
-      title: "Website Design & Development",
-      description:
-        "High-converting websites optimized for performance, user experience, and search engines.",
-      href: "/services/web-design",
-    },
   ],
+  allServicesHref: "/services",
+  allServicesLabel: "See all services",
 };
 
 export const resultsContent = {
   label: "Our Impact",
   title: "Results That Speak Volumes",
-  subtitle: "Real numbers from real campaigns that have transformed businesses",
+  subtitle: "The numbers behind our work, written the same way everywhere on this site.",
   stats: [
     {
       value: 50,
@@ -176,10 +192,10 @@ export const resultsContent = {
       detail: "Launched and optimized across SEO, ads, and social for brands in Pune and beyond.",
     },
     {
-      value: 98,
-      suffix: "%",
-      label: "Client Satisfaction",
-      detail: "Clients stay because reporting is clear and growth is measured in leads, not vanity metrics.",
+      value: 13,
+      suffix: "",
+      label: "Services Under One Roof",
+      detail: "Websites, SEO, AEO, GEO, paid ads, social, content and AI automation, run by one team.",
     },
     {
       value: 4,
@@ -189,8 +205,9 @@ export const resultsContent = {
     },
     {
       value: 10,
-      suffix: "M+",
-      label: "Revenue Generated",
+      prefix: "₹",
+      suffix: "Cr+",
+      label: "Revenue Driven",
       detail: "Attributed pipeline and sales influenced through full-funnel digital programs.",
     },
   ],
@@ -232,18 +249,18 @@ export const industriesContent = {
   label: "Our Expertise",
   title: "Industries We Serve",
   subtitle:
-    "We have delivered exceptional results for businesses across diverse industries",
+    "We work with businesses across these industries, with a dedicated offer for Pune real estate.",
   items: [
-    { emoji: "🛒", title: "E-commerce & Retail", image: "/home/ecommerce.jpg" },
-    { emoji: "💻", title: "SaaS & Technology", image: "/home/saas.jpg" },
-    { emoji: "🏥", title: "Healthcare & Wellness", image: "/home/healthcare.jpg" },
-    { emoji: "💼", title: "Professional Services", image: "/home/services.jpg" },
-    { emoji: "🏠", title: "Real Estate", image: "/home/real-estate.jpg" },
-    { emoji: "🏭", title: "Manufacturing & B2B", image: "/home/manufacturing.jpg" },
-    { emoji: "✈️", title: "Hospitality & Tourism", image: "/home/hospitality.jpg" },
-    { emoji: "🎓", title: "Education", image: "/home/education.jpg" },
+    { icon: "building", title: "Real Estate", href: "/real-estate-marketing-pune" },
+    { icon: "health", title: "Healthcare & Wellness" },
+    { icon: "education", title: "Education" },
+    { icon: "retail", title: "E-commerce & Retail" },
+    { icon: "tech", title: "SaaS & Technology" },
+    { icon: "services", title: "Professional Services" },
+    { icon: "factory", title: "Manufacturing & B2B" },
+    { icon: "hospitality", title: "Hospitality & Tourism" },
   ],
-};
+} as const;
 
 export const whyChooseContent = {
   label: "The Senseoza Advantage",
@@ -330,9 +347,6 @@ export const finalCtaContent = {
   subtitle:
     "Do not let your competitors dominate the digital space. Partner with Senseoza and turn your digital presence into a powerful growth engine.",
   cta: "Schedule Your Free Consultation",
-  secondaryTitle: "Ready to Transform Your Business?",
-  secondarySubtitle:
-    "Let's discuss how we can help you achieve your digital marketing goals.",
 };
 
 export const problemContent = {
@@ -460,5 +474,37 @@ export const contactFormContent = {
     "₹1,00,000 – ₹2,50,000/month",
     "₹2,50,000+/month",
     "Not sure yet",
+  ],
+};
+
+export const homeFaqContent = {
+  label: "FAQ",
+  title: "Questions Business Owners Ask Us",
+  items: [
+    {
+      question: "How much does digital marketing with Senseoza cost?",
+      answer:
+        "It depends on the work. One-time projects such as a website are priced per project, and ongoing services such as SEO, ads and social media run on a monthly retainer. Ad spend is paid to Meta or Google separately. We share a written scope and price after a free consultation.",
+    },
+    {
+      question: "How long before we see results?",
+      answer:
+        "Paid campaigns on Meta and Google can start bringing enquiries within days of launch. SEO and content usually take 3 to 6 months to show steady traction. Website projects typically launch in 4 to 8 weeks. We can't guarantee rankings or lead numbers, and we'll tell you honestly what to expect for your market.",
+    },
+    {
+      question: "How will we know what's working?",
+      answer:
+        "You get a monthly report and a review call focused on leads, cost per lead, enquiries by source and revenue where you share it, not likes and impressions. Tracking is set up before campaigns go live.",
+    },
+    {
+      question: "Which industries do you work with?",
+      answer:
+        "Real estate developers, builders and channel partners in Pune are a focus, along with healthcare, education, interior design, retail and local businesses across India.",
+    },
+    {
+      question: "Can you work alongside our in-house team?",
+      answer:
+        "Yes. We can take on one channel such as SEO or paid ads while your team handles brand and sales, or run the full plan with you.",
+    },
   ],
 };

@@ -21,34 +21,19 @@ export function HeroSection() {
 
       <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2 lg:gap-16">
         <div>
-          <motion.p
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="section-kicker"
-          >
-            {heroContent.kicker}
-          </motion.p>
-          <motion.h1
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1, duration: 0.6 }}
+          <p className="section-kicker">{heroContent.kicker}</p>
+          <h1
             className="mt-4 max-w-xl font-heading text-3xl font-bold tracking-tight !text-white sm:text-5xl lg:text-[3.25rem] lg:leading-[1.12]"
           >
             {heroContent.headline}
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.22 }}
+          </h1>
+          <p
             className="mt-5 max-w-lg text-base leading-relaxed text-white/80 sm:text-lg"
           >
             {heroContent.subheadline}
-          </motion.p>
+          </p>
 
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.34 }}
+          <div
             className="mt-8 flex flex-wrap items-center gap-3"
           >
             <a
@@ -66,12 +51,9 @@ export function HeroSection() {
             >
               {heroContent.secondaryCta}
             </Link>
-          </motion.div>
+          </div>
 
-          <motion.dl
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.46 }}
+          <dl
             className="mt-10 grid max-w-lg grid-cols-3 gap-4 border-t border-white/10 pt-8"
           >
             {heroContent.stats.map((stat) => (
@@ -84,13 +66,13 @@ export function HeroSection() {
                 </dd>
               </div>
             ))}
-          </motion.dl>
+          </dl>
         </div>
 
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2, duration: 0.7 }}
+          initial={{ y: 24 }}
+          animate={{ y: 0 }}
+          transition={{ duration: 0.7 }}
           className="relative mx-auto w-full max-w-lg lg:max-w-none"
         >
           <div className="relative min-h-[17rem] sm:min-h-[22rem] lg:min-h-[26rem]">

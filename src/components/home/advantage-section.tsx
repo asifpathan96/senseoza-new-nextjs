@@ -1,8 +1,26 @@
 "use client";
 
 import { motion } from "framer-motion";
+import {
+  BrainCircuit,
+  Handshake,
+  ReceiptIndianRupee,
+  Sparkles,
+  Trophy,
+  Users,
+  type LucideIcon,
+} from "lucide-react";
 import { whyChooseContent } from "@/data/homepage";
 import { TiltSurface, easeOut, viewOnce } from "@/components/home/motion-effects";
+
+const advantageIcons: Record<string, LucideIcon> = {
+  "Proven Track Record": Trophy,
+  "Expert Team": Users,
+  "AI-Powered Insights": BrainCircuit,
+  "Custom Solutions": Sparkles,
+  "Transparent Pricing": ReceiptIndianRupee,
+  "Dedicated Support": Handshake,
+};
 
 export function AdvantageSection() {
   return (
@@ -43,8 +61,11 @@ export function AdvantageSection() {
               <TiltSurface className="h-full" strength={7}>
                 <article className="surface-card relative z-[2] h-full rounded-2xl border p-6 shadow-sm">
                   <div className="flex items-center justify-between">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-accent/15 text-xl text-accent">
-                      {item.emoji}
+                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-accent/15 text-accent">
+                      {(() => {
+                        const Icon = advantageIcons[item.title] ?? Sparkles;
+                        return <Icon className="h-5 w-5" aria-hidden />;
+                      })()}
                     </span>
                     <span className="font-heading text-sm font-semibold tracking-[0.16em] text-muted">
                       {String(index + 1).padStart(2, "0")}

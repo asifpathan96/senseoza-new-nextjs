@@ -11,12 +11,13 @@ import { LatestBlogs } from "@/components/home/latest-blogs";
 import { HomeStudioCta } from "@/components/home/home-studio-cta";
 import { SchemaScript } from "@/components/shared/schema-script";
 import { generateFAQSchema } from "@/lib/seo";
-import { faqs } from "@/data/testimonials";
+import { homeFaqContent } from "@/data/homepage";
+import { HomeFaq } from "@/components/home/home-faq";
 
 export default function Home() {
   return (
     <div className="page-ambient">
-      <SchemaScript data={generateFAQSchema(faqs.slice(0, 4))} />
+      <SchemaScript data={generateFAQSchema(homeFaqContent.items)} />
       <HeroSection />
       <LogoMarquee />
       <WhyChooseUs />
@@ -27,6 +28,7 @@ export default function Home() {
       <IndustriesPreview />
       <AdvantageSection />
       <LatestBlogs />
+      <HomeFaq />
       <HomeStudioCta />
     </div>
   );

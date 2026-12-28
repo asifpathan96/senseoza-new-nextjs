@@ -51,7 +51,11 @@ export function StatsSection() {
                 <article className="surface-card relative z-[2] h-full rounded-2xl border p-6">
                   <div className={`h-1.5 w-12 rounded-full ${accents[index]}`} />
                   <p className="mt-5 font-heading text-5xl font-bold tracking-tight text-heading">
-                    <AnimatedCounter value={stat.value} suffix={stat.suffix} />
+                    <AnimatedCounter
+                      value={stat.value}
+                      prefix={"prefix" in stat ? stat.prefix : undefined}
+                      suffix={stat.suffix}
+                    />
                   </p>
                   <h3 className="mt-3 font-heading text-base font-semibold text-heading">
                     {stat.label}
