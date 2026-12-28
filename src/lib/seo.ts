@@ -21,11 +21,10 @@ export const siteConfig = {
     country: "IN",
   },
   social: {
-    twitter: "https://twitter.com/senseoza",
-    linkedin: "https://linkedin.com/company/senseoza",
-    instagram: "https://instagram.com/senseoza",
-    facebook: "https://facebook.com/senseoza",
-    youtube: "https://youtube.com/@senseoza",
+    linkedin: "https://www.linkedin.com/company/senseoza-ai/",
+    instagram: "https://www.instagram.com/senseoza.ai/",
+    facebook:
+      "https://www.facebook.com/people/Senseoza-AI-Digital-Solutions/61585933996891/",
   },
 };
 
@@ -85,7 +84,6 @@ export function generateSEO({
       title: fullTitle,
       description,
       images: [image],
-      creator: "@senseoza",
     },
     robots: noIndex
       ? { index: false, follow: false }
