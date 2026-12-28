@@ -1,12 +1,18 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { AboutHero } from "@/components/pages/about-hero";
 import { aboutPageContent } from "@/data/site-pages";
-import { generateSEO, siteConfig } from "@/lib/seo";
-import { PageSchema } from "@/components/shared/page-schema";
+import {
+  generateAboutSchema,
+  generateBreadcrumbSchema,
+  generateSEO,
+  siteConfig,
+} from "@/lib/seo";
+import { SchemaScript } from "@/components/shared/schema-script";
 
 export const metadata = generateSEO({
-  title: "About Senseoza: AI-Powered Marketing Agency in Pune",
+  title: "About Senseoza: AI-Led Digital Marketing Agency in Pune",
   description:
     "Meet Senseoza, a Pune digital marketing agency combining AI-assisted research with hands-on strategists for SEO, ads, content and websites.",
   path: "/about",
@@ -19,13 +25,8 @@ export default function AboutPage() {
 
   return (
     <div className="page-ambient">
-      <PageSchema
-        type="AboutPage"
-        name="About Senseoza"
-        description={aboutPageContent.description}
-        path="/about"
-        breadcrumb="About"
-      />
+      <SchemaScript data={generateBreadcrumbSchema([{ name: "About", url: "/about" }])} />
+      <SchemaScript data={generateAboutSchema()} />
       <AboutHero />
 
       <section className="section-pad relative">
@@ -58,6 +59,42 @@ export default function AboutPage() {
               ))}
             </ol>
           </div>
+        </div>
+      </section>
+
+      <section className="section-pad relative">
+        <div className="relative z-10 mx-auto max-w-6xl">
+          <p className="section-kicker mb-4">{content.services.label}</p>
+          <h2 className="max-w-2xl font-heading text-2xl font-semibold tracking-tight text-heading sm:text-4xl">
+            {content.services.title}
+          </h2>
+          <p className="mt-4 max-w-2xl text-muted leading-relaxed">{content.services.subtitle}</p>
+          <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {content.services.items.map((item) => (
+              <li key={item.title}>
+                <Link
+                  href={item.href}
+                  className="surface-card group flex h-full flex-col rounded-2xl border p-6 transition hover:border-primary"
+                >
+                  <h3 className="font-heading text-lg font-semibold tracking-tight text-heading">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{item.description}</p>
+                  <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-heading">
+                    Learn more
+                    <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <Link
+            href={content.services.allHref}
+            className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-heading hover:underline"
+          >
+            {content.services.allLabel}
+            <ArrowRight className="h-4 w-4" />
+          </Link>
         </div>
       </section>
 
@@ -109,19 +146,24 @@ export default function AboutPage() {
             {content.cta.title}
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-muted leading-relaxed">{content.cta.body}</p>
-          <a
-            href={whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-glow mt-8 inline-flex rounded-full px-8 py-3.5 text-sm font-semibold text-[#0D0D1A]"
-          >
-            {content.cta.primary}
-          </a>
-          <p className="mt-8 text-sm text-muted">
-            <Link href="/contact" className="font-medium text-heading hover:underline">
-              Or write to us
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <Link
+              href={content.cta.primaryHref}
+              className="btn-glow inline-flex rounded-full px-8 py-3.5 text-sm font-semibold text-[#0D0D1A]"
+            >
+              {content.cta.primary}
             </Link>
-            <span className="mx-2">·</span>
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex rounded-full border border-border px-8 py-3.5 text-sm font-semibold text-heading transition hover:border-primary"
+            >
+              Chat on WhatsApp
+            </a>
+          </div>
+          <p className="mt-8 text-sm text-muted">
+            Or call us on{" "}
             <a href={`tel:${siteConfig.phone.replace(/\s/g, "")}`} className="font-medium text-heading hover:underline">
               {siteConfig.phone}
             </a>

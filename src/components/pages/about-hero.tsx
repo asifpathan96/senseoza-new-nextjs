@@ -22,60 +22,43 @@ export function AboutHero() {
       </div>
 
       <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2 lg:gap-16">
+        {/* Text renders without entrance animation so it paints immediately (LCP). */}
         <div>
-          <motion.p
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="section-kicker"
-          >
-            {content.label}
-          </motion.p>
-          <motion.h1
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1, duration: 0.6 }}
-            className="mt-4 max-w-xl font-heading text-3xl font-bold tracking-tight !text-white sm:text-5xl lg:text-[3.25rem] lg:leading-[1.12]"
-          >
+          <p className="section-kicker">{content.label}</p>
+          <h1 className="mt-4 max-w-xl font-heading text-3xl font-bold tracking-tight !text-white sm:text-5xl lg:text-[3.25rem] lg:leading-[1.12]">
             {content.title}
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.22 }}
-            className="mt-5 max-w-lg text-base leading-relaxed text-white/80 sm:text-lg"
-          >
+          </h1>
+          <p className="mt-5 max-w-lg text-base leading-relaxed text-white/80 sm:text-lg">
             {content.description}
-          </motion.p>
+          </p>
 
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.34 }}
-            className="mt-8 flex flex-wrap items-center gap-3"
-          >
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <Link
+              href={content.primaryHref}
               className="btn-glow inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-[#0D0D1A]"
             >
               {content.primaryCta}
               <ArrowRight className="h-4 w-4" />
-            </a>
-            <Link
-              href={content.secondaryHref}
+            </Link>
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center rounded-full border border-white/25 px-6 py-3 text-sm font-semibold text-white transition hover:border-white/50 hover:bg-white/5"
             >
-              {content.secondaryCta}
+              {content.whatsappCta}
+            </a>
+          </div>
+          <p className="mt-4 text-sm">
+            <Link
+              href={content.secondaryHref}
+              className="font-medium text-white/80 underline-offset-4 hover:text-white hover:underline"
+            >
+              {content.secondaryCta} →
             </Link>
-          </motion.div>
+          </p>
 
-          <motion.dl
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.46 }}
-            className="mt-10 grid max-w-lg grid-cols-3 gap-4 border-t border-white/10 pt-8"
-          >
+          <dl className="mt-10 grid max-w-lg grid-cols-3 gap-4 border-t border-white/10 pt-8">
             {content.stats.map((stat) => (
               <div key={stat.label}>
                 <dt className="text-[11px] font-medium uppercase tracking-[0.14em] text-white/55">
@@ -86,7 +69,23 @@ export function AboutHero() {
                 </dd>
               </div>
             ))}
-          </motion.dl>
+          </dl>
+
+          <div className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2">
+            <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-white/55">
+              {content.partners.label}
+            </p>
+            <ul className="flex flex-wrap gap-2">
+              {content.partners.names.map((name) => (
+                <li
+                  key={name}
+                  className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-sm font-semibold text-white"
+                >
+                  {name}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
 
         <motion.div

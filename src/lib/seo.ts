@@ -13,6 +13,7 @@ export const siteConfig = {
   email: "hello@senseoza.com",
   phone: "+91 9168411743",
   whatsapp: "919168411743",
+  foundingYear: "2022",
   address: {
     street: "Pradhikaran",
     city: "Pune",
@@ -145,6 +146,8 @@ export function generateOrganizationSchema() {
     },
     image: siteConfig.ogImage,
     description: siteConfig.description,
+    foundingDate: siteConfig.foundingYear,
+    foundingLocation: { "@type": "Place", name: "Pune, Maharashtra, India" },
     email: siteConfig.email,
     telephone: siteConfig.phone,
     sameAs: Object.values(siteConfig.social),
@@ -233,6 +236,29 @@ export function generateWebPageSchema(page: {
     inLanguage: "en-IN",
     isPartOf: { "@id": WEBSITE_ID },
     about: { "@id": ORG_ID },
+  };
+}
+
+/** AboutPage that names Senseoza as its subject, with founding details. */
+export function generateAboutSchema() {
+  const url = `${siteConfig.url}/about`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    "@id": `${url}#aboutpage`,
+    url,
+    name: "About Senseoza AI Digital Solutions",
+    description:
+      "Senseoza AI Digital Solutions is a digital marketing agency founded in Pune in 2022.",
+    inLanguage: "en-IN",
+    isPartOf: { "@id": WEBSITE_ID },
+    mainEntity: {
+      "@id": ORG_ID,
+      "@type": "Organization",
+      name: siteConfig.name,
+      foundingDate: siteConfig.foundingYear,
+      foundingLocation: { "@type": "Place", name: "Pune, Maharashtra, India" },
+    },
   };
 }
 
