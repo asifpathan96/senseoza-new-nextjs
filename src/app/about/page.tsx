@@ -3,10 +3,12 @@ import Link from "next/link";
 import { AboutHero } from "@/components/pages/about-hero";
 import { aboutPageContent } from "@/data/site-pages";
 import { generateSEO, siteConfig } from "@/lib/seo";
+import { PageSchema } from "@/components/shared/page-schema";
 
 export const metadata = generateSEO({
-  title: "About Senseoza | Leading AI-Powered Marketing Agency in Pune",
-  description: aboutPageContent.description,
+  title: "About Senseoza: AI-Powered Marketing Agency in Pune",
+  description:
+    "Meet Senseoza, a Pune digital marketing agency combining AI-assisted research with hands-on strategists for SEO, ads, content and websites.",
   path: "/about",
   keywords: ["about senseoza", "AI marketing agency Pune"],
 });
@@ -17,6 +19,13 @@ export default function AboutPage() {
 
   return (
     <div className="page-ambient">
+      <PageSchema
+        type="AboutPage"
+        name="About Senseoza"
+        description={aboutPageContent.description}
+        path="/about"
+        breadcrumb="About"
+      />
       <AboutHero />
 
       <section className="section-pad relative">

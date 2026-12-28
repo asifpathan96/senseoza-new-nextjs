@@ -138,9 +138,9 @@ function page(data: ServicePageContent): ServicePageContent {
 export const servicePages: Record<string, ServicePageContent> = {
   "ai-marketing": page({
     slug: "ai-marketing",
-    seoTitle: "AI-Powered Marketing",
+    seoTitle: "AI Marketing Automation Agency in Pune",
     seoDescription:
-      "Harness AI to transform marketing from reactive to predictive with personalized experiences, real-time optimization, and exponential growth.",
+      "AI-powered marketing in Pune: predictive lead scoring, smart audience segments, automated reporting and campaigns tuned in real time. Book a free audit.",
     label: "AI-Powered Marketing",
     title: "AI-Powered Marketing",
     highlight: "AI-Powered",
@@ -190,11 +190,11 @@ export const servicePages: Record<string, ServicePageContent> = {
   }),
   seo: page({
     slug: "seo",
-    seoTitle: "SEO Services in Pune",
+    seoTitle: "SEO Services in Pune: Local, Technical & AEO",
     seoDescription:
-      "Professional SEO services that drive organic growth through technical excellence, compelling content, and authoritative signals.",
+      "SEO services in Pune covering technical fixes, keyword research, on-page content, Google Business Profile and AI search visibility. Get a free SEO audit.",
     label: "SEO Services",
-    title: "Professional SEO Services That Drive Organic Growth",
+    title: "Professional SEO Services in Pune That Drive Organic Growth",
     highlight: "Organic Growth",
     description:
       "Achieving top rankings on search engines isn't just about keywords—it's about creating a comprehensive strategy that combines technical excellence, compelling content, and authoritative signals. We do the work that turns searchers into customers.",
@@ -237,9 +237,9 @@ export const servicePages: Record<string, ServicePageContent> = {
   }),
   "social-media": page({
     slug: "social-media",
-    seoTitle: "Social Media Marketing",
+    seoTitle: "Social Media Marketing Agency in Pune",
     seoDescription:
-      "Social media marketing that builds communities and drives business across Instagram, Facebook, LinkedIn, TikTok, and more.",
+      "Social media marketing in Pune for Instagram, Facebook and LinkedIn: content calendars, reels, community management and monthly reporting.",
     label: "Social Media Marketing",
     title: "Social Media Marketing That Builds Communities and Drives Business",
     highlight: "Communities",
@@ -287,9 +287,9 @@ export const servicePages: Record<string, ServicePageContent> = {
   }),
   "content-marketing": page({
     slug: "content-marketing",
-    seoTitle: "Content Marketing",
+    seoTitle: "Content Marketing & SEO Copywriting Services",
     seoDescription:
-      "Content marketing that attracts, engages, and converts with blogs, video, ebooks, and SEO-driven assets.",
+      "Content marketing that attracts and converts: SEO blogs, website copy, video scripts and email newsletters, planned around what your buyers search for.",
     label: "Content Marketing",
     title: "Content Marketing That Attracts, Engages, and Converts",
     highlight: "Converts",
@@ -337,9 +337,9 @@ export const servicePages: Record<string, ServicePageContent> = {
   }),
   "ppc-ads": page({
     slug: "ppc-ads",
-    seoTitle: "PPC & Paid Ads",
+    seoTitle: "Google Ads & Meta Ads Agency in Pune",
     seoDescription:
-      "Strategic PPC management that maximizes every advertising dollar across Google Ads, Meta, LinkedIn, and retargeting.",
+      "Google Ads and Meta Ads management in Pune: search, Performance Max, lead forms and retargeting, with conversion tracking set up before we spend.",
     label: "PPC Advertising",
     title: "Strategic PPC Management That Maximizes Every Advertising Dollar",
     highlight: "Every Advertising Dollar",
@@ -385,9 +385,9 @@ export const servicePages: Record<string, ServicePageContent> = {
   }),
   "web-design": page({
     slug: "web-design",
-    seoTitle: "Web Design & Development",
+    seoTitle: "Website Design & Development Company in Pune",
     seoDescription:
-      "Custom websites in Pune that convert visitors into customers—responsive, fast, and built for SEO.",
+      "Website design and development in Pune: fast, mobile-first, SEO-ready sites built to turn visitors into enquiries. Next.js, WordPress and custom builds.",
     label: "Web Design",
     title: "Web Design That Converts Visitors Into Customers",
     highlight: "Converts Visitors",
@@ -435,9 +435,9 @@ export const servicePages: Record<string, ServicePageContent> = {
   }),
   "email-automation": page({
     slug: "email-automation",
-    seoTitle: "Email Automation",
+    seoTitle: "Email Marketing Automation Services in Pune",
     seoDescription:
-      "Marketing automation that scales without adding headcount—email, CRM, lead nurturing, and AI insights.",
+      "Email marketing automation for Pune businesses: welcome flows, lead nurturing, CRM integration and newsletters that bring enquiries back.",
     label: "Email Automation",
     title: "Marketing Automation That Scales Without Adding Headcount",
     highlight: "Without Adding Headcount",
@@ -481,9 +481,9 @@ export const servicePages: Record<string, ServicePageContent> = {
   }),
   analytics: page({
     slug: "analytics",
-    seoTitle: "Analytics & Reporting",
+    seoTitle: "Marketing Analytics & GA4 Reporting Services",
     seoDescription:
-      "Analytics and reporting that turn raw data into actionable insights with real-time dashboards and ROI tracking.",
+      "GA4 setup, conversion tracking and marketing dashboards that show which channels bring enquiries, so budgets go where they work.",
     label: "Analytics & Reporting",
     title: "Analytics & Reporting",
     description:
@@ -527,9 +527,9 @@ export const servicePages: Record<string, ServicePageContent> = {
   }),
   "influencer-marketing": page({
     slug: "influencer-marketing",
-    seoTitle: "Influencer Marketing",
+    seoTitle: "Influencer Marketing Agency in Pune",
     seoDescription:
-      "Influencer marketing that builds authentic connections with creator partnerships, campaign management, and ROI tracking.",
+      "Influencer marketing in Pune: creator shortlisting, briefs, campaign management and tracking for Instagram and YouTube collaborations.",
     label: "Influencer Marketing",
     title: "Influencer Marketing That Builds Authentic Connections",
     highlight: "Authentic Connections",
@@ -575,9 +575,9 @@ export const servicePages: Record<string, ServicePageContent> = {
   }),
   "ai-agents-automation": page({
     slug: "ai-agents-automation",
-    seoTitle: "AI Agents & Workflow Automation",
+    seoTitle: "AI Agents & Workflow Automation for Businesses",
     seoDescription:
-      "AI agents and workflow automation that work 24/7—reduce manual tasks by 70% with custom intelligent automation.",
+      "Custom AI agents and workflow automation for lead follow-up, WhatsApp replies, CRM updates and reporting, built around your team's real processes.",
     label: "AI Agents & Automation",
     title: "AI Agents & Workflow Automation That Work 24/7 for Your Business",
     highlight: "24/7",
@@ -641,7 +641,7 @@ export const servicePages: Record<string, ServicePageContent> = {
     slug: "content-marketing-pune",
     seoTitle: "Content Marketing Services in Pune",
     seoDescription:
-      "AI-powered content marketing in Pune that ranks on Google, appears in ChatGPT & Gemini, and converts local customers.",
+      "Content marketing in Pune: local SEO blogs, service pages and answer-ready content written for Google and AI search, aimed at qualified local enquiries.",
     label: "Pune, Maharashtra",
     title: "Content Marketing Services in Pune",
     highlight: "Pune",

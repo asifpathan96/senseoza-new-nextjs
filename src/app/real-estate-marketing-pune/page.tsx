@@ -3,10 +3,12 @@ import { ContactCTA } from "@/components/home/contact-cta";
 import { ContactForm } from "@/components/pages/contact-form";
 import { realEstatePageContent } from "@/data/site-pages";
 import { generateSEO } from "@/lib/seo";
+import { PageSchema } from "@/components/shared/page-schema";
 
 export const metadata = generateSEO({
   title: "Real Estate Marketing Agency in Pune",
-  description: realEstatePageContent.description,
+  description:
+    "Real estate marketing in Pune for builders and channel partners: Meta and Google Ads, project landing pages and lead follow-up for site visits.",
   path: "/real-estate-marketing-pune",
   keywords: ["real estate marketing Pune", "builder digital marketing"],
 });
@@ -16,6 +18,13 @@ export default function RealEstateMarketingPage() {
 
   return (
     <div className="page-ambient">
+      <PageSchema
+        type="WebPage"
+        name="Real Estate Marketing Agency in Pune"
+        description={realEstatePageContent.description}
+        path="/real-estate-marketing-pune"
+        breadcrumb="Real Estate Marketing"
+      />
       <PageHero
         label={page.label}
         title={page.title}

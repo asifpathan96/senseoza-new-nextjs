@@ -12,6 +12,7 @@ import {
   generateSEO,
   generateOrganizationSchema,
   generateLocalBusinessSchema,
+  generateWebsiteSchema,
 } from "@/lib/seo";
 import "./globals.css";
 
@@ -36,13 +37,14 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="en-IN"
       suppressHydrationWarning
       className={`${outfit.variable} ${jakarta.variable} dark h-full`}
     >
       <body className="min-h-full flex flex-col antialiased">
         <SchemaScript data={generateOrganizationSchema()} />
         <SchemaScript data={generateLocalBusinessSchema()} />
+        <SchemaScript data={generateWebsiteSchema()} />
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"
