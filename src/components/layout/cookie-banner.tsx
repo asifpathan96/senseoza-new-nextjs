@@ -1,29 +1,24 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
-import { Cookie, X } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+
+export const COOKIE_CONSENT_KEY = "cookie-consent";
+export const COOKIE_CONSENT_EVENT = "cookie-consent-change";
 
 export function CookieBanner() {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
-    const consent = localStorage.getItem("cookie-consent");
-    if (!consent) {
-      const timer = setTimeout(() => setIsVisible(true), 2000);
+    if (!localStorage.getItem(COOKIE_CONSENT_KEY)) {
+      const timer = setTimeout(() => setIsVisible(true), 1500);
       return () => clearTimeout(timer);
     }
   }, []);
 
-  const accept = () => {
-    localStorage.setItem("cookie-consent", "accepted");
-    setIsVisible(false);
-  };
-
-  const decline = () => {
-    localStorage.setItem("cookie-consent", "declined");
+  const choose = (value: "accepted" | "declined") => {
+    localStorage.setItem(COOKIE_CONSENT_KEY, value);
+    window.dispatchEvent(new CustomEvent(COOKIE_CONSENT_EVENT, { detail: value }));
     setIsVisible(false);
   };
 
@@ -31,37 +26,33 @@ export function CookieBanner() {
     <AnimatePresence>
       {isVisible && (
         <motion.div
-          initial={{ y: 100, opacity: 0 }}
+          role="region"
+          aria-label="Cookie consent"
+          initial={{ y: 80, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
-          exit={{ y: 100, opacity: 0 }}
-          className="fixed bottom-4 left-4 right-4 z-50 mx-auto max-w-lg"
+          exit={{ y: 80, opacity: 0 }}
+          className="fixed inset-x-0 bottom-0 z-50 border-t border-white/10 bg-[#0D0D1A]/95 backdrop-blur"
         >
-          <div className="glass-card flex items-start gap-4 p-4 shadow-2xl sm:p-6">
-            <Cookie className="mt-1 h-6 w-6 shrink-0 text-primary" />
-            <div className="flex-1">
-              <p className="text-sm font-medium">We value your privacy</p>
-              <p className="mt-1 text-xs text-muted-foreground">
-                We use cookies to enhance your experience and analyze site traffic.{" "}
-                <Link href="/privacy" className="text-primary hover:underline">
-                  Learn more
-                </Link>
-              </p>
-              <div className="mt-3 flex gap-2">
-                <Button size="sm" onClick={accept}>
-                  Accept
-                </Button>
-                <Button size="sm" variant="outline" onClick={decline}>
-                  Decline
-                </Button>
-              </div>
+          <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-3 pr-20 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-6">
+            <p className="text-sm leading-snug text-white/90">
+              We use cookies to understand how visitors use this site. You can accept or decline analytics cookies.
+            </p>
+            <div className="flex shrink-0 gap-2">
+              <button
+                type="button"
+                onClick={() => choose("declined")}
+                className="rounded-full border border-white/40 px-5 py-2 text-sm font-semibold text-white transition hover:border-white hover:bg-white/10"
+              >
+                Decline
+              </button>
+              <button
+                type="button"
+                onClick={() => choose("accepted")}
+                className="rounded-full bg-[#5CCFB6] px-5 py-2 text-sm font-semibold text-[#0D0D1A] transition hover:bg-[#7ddcc7]"
+              >
+                Accept
+              </button>
             </div>
-            <button
-              onClick={decline}
-              className="text-muted-foreground hover:text-foreground"
-              aria-label="Close cookie banner"
-            >
-              <X className="h-4 w-4" />
-            </button>
           </div>
         </motion.div>
       )}

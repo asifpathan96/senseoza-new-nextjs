@@ -1,24 +1,34 @@
 "use client";
 
-import { type PointerEvent } from "react";
-import Image from "next/image";
+import Link from "next/link";
 import { motion } from "framer-motion";
+import {
+  ArrowUpRight,
+  Briefcase,
+  Building2,
+  Factory,
+  GraduationCap,
+  HeartPulse,
+  Hotel,
+  Laptop,
+  ShoppingBag,
+  type LucideIcon,
+} from "lucide-react";
 import { industriesContent } from "@/data/homepage";
 import { easeOut, viewOnce } from "@/components/home/motion-effects";
 
-export function IndustriesPreview() {
-  const handleMove = (event: PointerEvent<HTMLDivElement>) => {
-    const rect = event.currentTarget.getBoundingClientRect();
-    event.currentTarget.style.setProperty(
-      "--mx",
-      `${((event.clientX - rect.left) / rect.width) * 100}%`,
-    );
-    event.currentTarget.style.setProperty(
-      "--my",
-      `${((event.clientY - rect.top) / rect.height) * 100}%`,
-    );
-  };
+const icons: Record<(typeof industriesContent.items)[number]["icon"], LucideIcon> = {
+  building: Building2,
+  health: HeartPulse,
+  education: GraduationCap,
+  retail: ShoppingBag,
+  tech: Laptop,
+  services: Briefcase,
+  factory: Factory,
+  hospitality: Hotel,
+};
 
+export function IndustriesPreview() {
   return (
     <section id="industries" className="section-pad relative">
       <div className="mx-auto max-w-6xl">
@@ -41,35 +51,47 @@ export function IndustriesPreview() {
         </motion.h2>
         <p className="mt-3 max-w-xl text-muted">{industriesContent.subtitle}</p>
 
-        <div
-          onPointerMove={handleMove}
-          className="industry-grid relative mt-12 grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-4"
-        >
-          {industriesContent.items.map((item, index) => (
-            <motion.div
-              key={item.title}
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={viewOnce}
-              transition={{ delay: index * 0.04, duration: 0.45, ease: easeOut }}
-              whileHover={{ y: -4 }}
-              className="relative z-[1] overflow-hidden"
-            >
-              <div className="relative aspect-[4/3]">
-                <Image
-                  src={item.image}
-                  alt={item.title}
-                  fill
-                  sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-                  className="object-cover transition duration-500 hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0D0D1A]/85 via-[#0D0D1A]/20 to-transparent" />
-                <h3 className="absolute inset-x-0 bottom-0 px-5 pb-5 font-heading text-lg font-semibold tracking-tight !text-white">
+        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {industriesContent.items.map((item, index) => {
+            const Icon = icons[item.icon];
+            const href = "href" in item ? item.href : undefined;
+            const body = (
+              <>
+                <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/15 text-primary">
+                  <Icon className="h-6 w-6" aria-hidden />
+                </span>
+                <h3 className="mt-5 font-heading text-lg font-semibold tracking-tight text-heading">
                   {item.title}
                 </h3>
-              </div>
-            </motion.div>
-          ))}
+                {href && (
+                  <span className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-primary">
+                    See our real estate work
+                    <ArrowUpRight className="h-4 w-4" aria-hidden />
+                  </span>
+                )}
+              </>
+            );
+            return (
+              <motion.div
+                key={item.title}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={viewOnce}
+                transition={{ delay: index * 0.04, duration: 0.45, ease: easeOut }}
+              >
+                {href ? (
+                  <Link
+                    href={href}
+                    className="surface-card block h-full rounded-2xl border border-primary/40 p-6 transition hover:-translate-y-1 hover:border-primary"
+                  >
+                    {body}
+                  </Link>
+                ) : (
+                  <div className="surface-card h-full rounded-2xl border p-6">{body}</div>
+                )}
+              </motion.div>
+            );
+          })}
         </div>
       </div>
     </section>

@@ -72,6 +72,14 @@ export function ServicesPreview() {
             </motion.div>
           ))}
         </div>
+
+        <Link
+          href={coreServicesContent.allServicesHref}
+          className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-heading hover:text-primary"
+        >
+          {coreServicesContent.allServicesLabel}
+          <ArrowUpRight className="h-4 w-4" />
+        </Link>
       </div>
     </section>
   );

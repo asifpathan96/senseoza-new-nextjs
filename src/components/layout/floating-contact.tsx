@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUp, MessageCircle, Phone } from "lucide-react";
+import { ArrowUp, MessageCircle } from "lucide-react";
 import { siteConfig } from "@/lib/seo";
 
 export function FloatingContact() {
@@ -17,7 +17,7 @@ export function FloatingContact() {
   }, []);
 
   return (
-    <div className="fixed bottom-6 right-6 z-40 flex flex-col items-center gap-4">
+    <div className="fixed bottom-6 right-6 z-[60] flex flex-col items-center gap-3">
       <AnimatePresence>
         {showTop && (
           <motion.button
@@ -33,13 +33,6 @@ export function FloatingContact() {
           </motion.button>
         )}
       </AnimatePresence>
-      <a
-        href={`tel:${siteConfig.phone.replace(/\s/g, "")}`}
-        className="flex h-12 w-12 items-center justify-center rounded-full bg-primary text-[#0D0D1A] shadow-lg ring-2 ring-[#0D0D1A] transition-transform hover:scale-105"
-        aria-label="Call us"
-      >
-        <Phone className="h-5 w-5" />
-      </a>
       <a
         href={whatsappUrl}
         target="_blank"
