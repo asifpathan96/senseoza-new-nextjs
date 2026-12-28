@@ -4,10 +4,12 @@ export const aboutPageContent = {
   description:
     "We run SEO, ads, and websites for brands that want to see where every rupee goes—not a monthly PDF of impressions.",
   primaryCta: "Get a free audit",
+  primaryHref: "/contact",
+  whatsappCta: "Chat on WhatsApp",
   secondaryCta: "View our work",
   secondaryHref: "/case-studies",
   stats: [
-    { value: "4.9", label: "Google rating" },
+    { value: "2022", label: "Founded in Pune" },
     { value: "50+", label: "Campaigns" },
     { value: "₹10Cr+", label: "Revenue driven" },
   ],
@@ -25,6 +27,22 @@ export const aboutPageContent = {
       { year: "2024", detail: "Retainers now cover SEO, ads, content, and high-converting websites." },
       { year: "2026", detail: "50+ campaigns shipped. ₹10Cr+ attributed across client programs." },
     ],
+  },
+  services: {
+    label: "What we do",
+    title: "The services clients hire us for",
+    subtitle:
+      "Most retainers combine two or three of these, run by one team that reports on enquiries, not impressions.",
+    items: [
+      { title: "SEO, AEO & AI search", description: "Technical fixes, local SEO and content built to be found on Google and in AI answers.", href: "/services/seo" },
+      { title: "Meta Ads", description: "Facebook and Instagram campaigns, lead forms and Click-to-WhatsApp ads.", href: "/services/ppc-ads" },
+      { title: "Google Ads", description: "Search, Performance Max and local campaigns with conversion tracking first.", href: "/services/ppc-ads" },
+      { title: "Real estate marketing", description: "Lead generation and site-visit campaigns for Pune builders and channel partners.", href: "/real-estate-marketing-pune" },
+      { title: "AI agents & automation", description: "Lead follow-up, WhatsApp replies and CRM updates handled automatically.", href: "/services/ai-agents-automation" },
+      { title: "Website design", description: "Fast, mobile-first websites built to turn visitors into enquiries.", href: "/services/web-design" },
+    ],
+    allHref: "/services",
+    allLabel: "See all services",
   },
   values: [
     {
@@ -72,6 +90,7 @@ export const aboutPageContent = {
     title: "Want the same reporting we run for clients?",
     body: "Share your site and a goal. We will tell you what we would fix first.",
     primary: "Get a free audit",
+    primaryHref: "/contact",
   },
 };
 
