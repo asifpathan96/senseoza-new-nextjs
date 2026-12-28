@@ -13,6 +13,10 @@ export const aboutPageContent = {
     { value: "50+", label: "Campaigns" },
     { value: "₹10Cr+", label: "Revenue driven" },
   ],
+  partners: {
+    label: "Partners",
+    names: ["Meta", "Google", "YouTube"],
+  },
   story: {
     label: "Our story",
     title: "Started with a simple question: what if the agency cared about ROI as much as you do?",

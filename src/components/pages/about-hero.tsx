@@ -70,6 +70,22 @@ export function AboutHero() {
               </div>
             ))}
           </dl>
+
+          <div className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2">
+            <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-white/55">
+              {content.partners.label}
+            </p>
+            <ul className="flex flex-wrap gap-2">
+              {content.partners.names.map((name) => (
+                <li
+                  key={name}
+                  className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-sm font-semibold text-white"
+                >
+                  {name}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
 
         <motion.div
