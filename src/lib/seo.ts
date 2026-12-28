@@ -7,7 +7,7 @@ export const siteConfig = {
   name: "Senseoza AI Digital Solutions",
   shortName: "Senseoza",
   description:
-    "Pune's AI-powered digital marketing agency. SEO, AEO, GEO, Influencer Marketing,  PPC, content & web design that turns spend into revenue. 50+ campaigns · ₹10Cr+ driven. Free audit.",
+    "Senseoza is an AI-powered digital marketing agency in Pune for SEO, AEO, Google and Meta Ads, social media, content and websites. Get a free audit.",
   url: SITE_URL,
   ogImage: `${SITE_URL}/og-image.jpg`,
   email: "hello@senseoza.com",
@@ -28,6 +28,22 @@ export const siteConfig = {
   },
 };
 
+/** Google shows roughly 60 characters of a title in results. */
+const TITLE_LIMIT = 60;
+const TITLE_SUFFIX = ` | ${siteConfig.shortName}`;
+
+/**
+ * Adds " | Senseoza" to a page title when it fits within the limit and the
+ * title does not already name the brand. Long titles are left whole rather
+ * than cut, so they never end mid-word.
+ */
+export function buildTitle(title?: string) {
+  if (!title) return `${siteConfig.shortName} | AI Digital Marketing Agency in Pune`;
+  if (title.includes(siteConfig.shortName)) return title;
+  const withSuffix = `${title}${TITLE_SUFFIX}`;
+  return withSuffix.length <= TITLE_LIMIT ? withSuffix : title;
+}
+
 type SEOProps = {
   title?: string;
   description?: string;
@@ -35,6 +51,8 @@ type SEOProps = {
   image?: string;
   noIndex?: boolean;
   keywords?: string[];
+  type?: "website" | "article";
+  publishedTime?: string;
 };
 
 export function generateSEO({
@@ -44,12 +62,13 @@ export function generateSEO({
   image = siteConfig.ogImage,
   noIndex = false,
   keywords = [],
+  type = "website",
+  publishedTime,
 }: SEOProps = {}): Metadata {
-  const fullTitle = title
-    ? `${title} | ${siteConfig.name}`
-    : `${siteConfig.name} — AI-Powered Digital Marketing Agency`;
+  const fullTitle = buildTitle(title);
 
-  const url = `${siteConfig.url}${path}`;
+  // Homepage canonical ends in "/" so it matches the URL in the sitemap.
+  const url = `${siteConfig.url}${path || "/"}`;
 
   return {
     title: fullTitle,
@@ -71,8 +90,9 @@ export function generateSEO({
     },
     alternates: { canonical: url },
     openGraph: {
-      type: "website",
-      locale: "en_US",
+      type,
+      ...(publishedTime ? { publishedTime } : {}),
+      locale: "en_IN",
       url,
       title: fullTitle,
       description,
@@ -91,46 +111,86 @@ export function generateSEO({
   };
 }
 
+const ORG_ID = `${siteConfig.url}/#organization`;
+const BUSINESS_ID = `${siteConfig.url}/#localbusiness`;
+const WEBSITE_ID = `${siteConfig.url}/#website`;
+
+const postalAddress = {
+  "@type": "PostalAddress",
+  streetAddress: siteConfig.address.street,
+  addressLocality: siteConfig.address.city,
+  addressRegion: siteConfig.address.state,
+  postalCode: siteConfig.address.zip,
+  addressCountry: siteConfig.address.country,
+};
+
+const areaServed = [
+  { "@type": "City", name: "Pune" },
+  { "@type": "City", name: "Pimpri-Chinchwad" },
+  { "@type": "Country", name: "India" },
+];
+
 export function generateOrganizationSchema() {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": ORG_ID,
     name: siteConfig.name,
+    alternateName: siteConfig.shortName,
+    slogan: "Turning Presence Into Power.",
     url: siteConfig.url,
-    logo: `${siteConfig.url}/brand/logo.png`,
+    logo: {
+      "@type": "ImageObject",
+      url: `${siteConfig.url}/brand/logo.png`,
+    },
+    image: siteConfig.ogImage,
     description: siteConfig.description,
     email: siteConfig.email,
     telephone: siteConfig.phone,
     sameAs: Object.values(siteConfig.social),
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: siteConfig.address.street,
-      addressLocality: siteConfig.address.city,
-      addressRegion: siteConfig.address.state,
-      postalCode: siteConfig.address.zip,
-      addressCountry: siteConfig.address.country,
+    address: postalAddress,
+    areaServed,
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "sales",
+      telephone: siteConfig.phone,
+      email: siteConfig.email,
+      areaServed: "IN",
+      availableLanguage: ["English", "Hindi", "Marathi"],
     },
+  };
+}
+
+export function generateWebsiteSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": WEBSITE_ID,
+    name: siteConfig.name,
+    alternateName: siteConfig.shortName,
+    url: siteConfig.url,
+    inLanguage: "en-IN",
+    publisher: { "@id": ORG_ID },
   };
 }
 
 export function generateLocalBusinessSchema() {
   return {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
+    "@type": "ProfessionalService",
+    "@id": BUSINESS_ID,
     name: siteConfig.name,
-    image: `${siteConfig.url}/brand/logo.png`,
-    "@id": siteConfig.url,
     url: siteConfig.url,
+    image: siteConfig.ogImage,
+    logo: `${siteConfig.url}/brand/logo.png`,
+    description: siteConfig.description,
     telephone: siteConfig.phone,
-    priceRange: "$$",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: siteConfig.address.street,
-      addressLocality: siteConfig.address.city,
-      addressRegion: siteConfig.address.state,
-      postalCode: siteConfig.address.zip,
-      addressCountry: siteConfig.address.country,
-    },
+    email: siteConfig.email,
+    priceRange: "₹₹",
+    address: postalAddress,
+    areaServed,
+    sameAs: Object.values(siteConfig.social),
+    parentOrganization: { "@id": ORG_ID },
     openingHoursSpecification: {
       "@type": "OpeningHoursSpecification",
       dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
@@ -143,10 +203,11 @@ export function generateLocalBusinessSchema() {
 export function generateBreadcrumbSchema(
   items: { name: string; url: string }[]
 ) {
+  const all = [{ name: "Home", url: "/" }, ...items];
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    itemListElement: items.map((item, index) => ({
+    itemListElement: all.map((item, index) => ({
       "@type": "ListItem",
       position: index + 1,
       name: item.name,
@@ -155,22 +216,72 @@ export function generateBreadcrumbSchema(
   };
 }
 
+export function generateWebPageSchema(page: {
+  type?: "WebPage" | "AboutPage" | "ContactPage" | "CollectionPage";
+  name: string;
+  description: string;
+  url: string;
+}) {
+  const url = `${siteConfig.url}${page.url}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": page.type ?? "WebPage",
+    "@id": `${url}#webpage`,
+    url,
+    name: page.name,
+    description: page.description,
+    inLanguage: "en-IN",
+    isPartOf: { "@id": WEBSITE_ID },
+    about: { "@id": ORG_ID },
+  };
+}
+
 export function generateServiceSchema(service: {
   name: string;
   description: string;
   url: string;
+  serviceType?: string;
 }) {
   return {
     "@context": "https://schema.org",
     "@type": "Service",
     name: service.name,
+    serviceType: service.serviceType ?? service.name,
     description: service.description,
-    provider: {
-      "@type": "Organization",
-      name: siteConfig.name,
-      url: siteConfig.url,
-    },
+    provider: { "@id": BUSINESS_ID },
+    areaServed,
     url: `${siteConfig.url}${service.url}`,
+  };
+}
+
+export function generateBlogPostingSchema(post: {
+  title: string;
+  description: string;
+  url: string;
+  image: string;
+  datePublished: string;
+  dateModified?: string;
+  author: string;
+  section?: string;
+}) {
+  const url = `${siteConfig.url}${post.url}`;
+  const image = post.image.startsWith("http")
+    ? post.image
+    : `${siteConfig.url}${post.image}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": `${url}#article`,
+    mainEntityOfPage: url,
+    headline: post.title,
+    description: post.description,
+    image: [image],
+    datePublished: post.datePublished,
+    dateModified: post.dateModified ?? post.datePublished,
+    articleSection: post.section,
+    inLanguage: "en-IN",
+    author: { "@type": "Organization", name: post.author, url: siteConfig.url },
+    publisher: { "@id": ORG_ID },
   };
 }
 

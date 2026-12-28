@@ -1,7 +1,11 @@
 import { notFound } from "next/navigation";
 import { ServicePageView } from "@/components/pages/service-page-view";
 import { getServicePage, getServiceSlugs } from "@/data/service-pages";
-import { generateSEO, generateServiceSchema } from "@/lib/seo";
+import {
+  generateBreadcrumbSchema,
+  generateSEO,
+  generateServiceSchema,
+} from "@/lib/seo";
 import { SchemaScript } from "@/components/shared/schema-script";
 
 export function generateStaticParams() {
@@ -37,10 +41,17 @@ export default async function ServiceDetailPage({
     <>
       <SchemaScript
         data={generateServiceSchema({
-          name: page.title,
-          description: page.description,
+          name: page.seoTitle,
+          serviceType: page.label,
+          description: page.seoDescription,
           url: `/services/${slug}`,
         })}
+      />
+      <SchemaScript
+        data={generateBreadcrumbSchema([
+          { name: "Services", url: "/services" },
+          { name: page.label, url: `/services/${slug}` },
+        ])}
       />
       <ServicePageView page={page} />
     </>

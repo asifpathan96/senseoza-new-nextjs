@@ -4,7 +4,7 @@ import { liveTestimonials } from "@/data/site-pages";
 import { generateSEO } from "@/lib/seo";
 
 export const metadata = generateSEO({
-  title: "Client Testimonials",
+  title: "Client Testimonials & Reviews",
   description: liveTestimonials.description,
   path: "/testimonials",
 });

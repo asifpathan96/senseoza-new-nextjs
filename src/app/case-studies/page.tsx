@@ -2,16 +2,25 @@ import { PageHero } from "@/components/pages/page-hero";
 import { ContactCTA } from "@/components/home/contact-cta";
 import { liveCaseStudies } from "@/data/site-pages";
 import { generateSEO } from "@/lib/seo";
+import { PageSchema } from "@/components/shared/page-schema";
 
 export const metadata = generateSEO({
-  title: "Case Studies",
-  description: liveCaseStudies.description,
+  title: "Case Studies: Websites, SEO & Ad Campaigns",
+  description:
+    "Senseoza case studies: websites, SEO, social media and ad campaigns for brands in real estate, e-commerce, SaaS, healthcare and hospitality.",
   path: "/case-studies",
 });
 
 export default function CaseStudiesPage() {
   return (
     <div className="page-ambient">
+      <PageSchema
+        type="CollectionPage"
+        name="Case Studies"
+        description={liveCaseStudies.description}
+        path="/case-studies"
+        breadcrumb="Case Studies"
+      />
       <PageHero
         label={liveCaseStudies.label}
         title={liveCaseStudies.title}

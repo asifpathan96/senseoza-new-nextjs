@@ -3,9 +3,10 @@ import { ContactForm } from "@/components/pages/contact-form";
 import { ContactCTA } from "@/components/home/contact-cta";
 import { contactPageContent } from "@/data/site-pages";
 import { generateSEO, siteConfig } from "@/lib/seo";
+import { PageSchema } from "@/components/shared/page-schema";
 
 export const metadata = generateSEO({
-  title: "Contact",
+  title: "Contact Senseoza: Free Marketing Audit in Pune",
   description: contactPageContent.description,
   path: "/contact",
 });
@@ -13,6 +14,13 @@ export const metadata = generateSEO({
 export default function ContactPage() {
   return (
     <div className="page-ambient">
+      <PageSchema
+        type="ContactPage"
+        name="Contact Senseoza"
+        description={contactPageContent.description}
+        path="/contact"
+        breadcrumb="Contact"
+      />
       <PageHero
         label={contactPageContent.label}
         title={contactPageContent.title}

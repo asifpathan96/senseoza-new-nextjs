@@ -7,7 +7,13 @@ import { BlogMedia } from "@/components/pages/blog-media";
 import { BlogShare } from "@/components/pages/blog-share";
 import { getBlogPost, getBlogSlugs, liveBlogPosts } from "@/data/live-blog";
 import { formatDate } from "@/lib/utils";
-import { generateSEO, siteConfig } from "@/lib/seo";
+import {
+  generateBlogPostingSchema,
+  generateBreadcrumbSchema,
+  generateSEO,
+  siteConfig,
+} from "@/lib/seo";
+import { SchemaScript } from "@/components/shared/schema-script";
 
 export function generateStaticParams() {
   return getBlogSlugs().map((slug) => ({ slug }));
@@ -27,6 +33,8 @@ export async function generateMetadata({
     path: `/blog/${slug}`,
     image: post.image,
     keywords: [post.category, "Senseoza blog"],
+    type: "article",
+    publishedTime: post.publishedAt,
   });
 }
 
@@ -53,6 +61,23 @@ export default async function BlogPostPage({
 
   return (
     <div className="page-ambient">
+      <SchemaScript
+        data={generateBlogPostingSchema({
+          title: post.title,
+          description: post.excerpt,
+          url: `/blog/${post.slug}`,
+          image: post.image,
+          datePublished: post.publishedAt,
+          author: post.author,
+          section: post.category,
+        })}
+      />
+      <SchemaScript
+        data={generateBreadcrumbSchema([
+          { name: "Blog", url: "/blog" },
+          { name: post.title, url: `/blog/${post.slug}` },
+        ])}
+      />
       <section className="relative overflow-hidden bg-[#0D0D1A] px-4 pb-16 pt-28 sm:px-6 sm:pb-20 sm:pt-32">
         <div className="pointer-events-none absolute inset-0" aria-hidden="true">
           <div className="hero-mesh" />

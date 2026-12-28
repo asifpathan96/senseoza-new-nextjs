@@ -6,9 +6,11 @@ import {
   COOKIE_CONSENT_KEY,
 } from "@/components/layout/cookie-banner";
 
-// Both IDs are inlined by Next.js at build time. Set them in Vercel
-// (Project Settings > Environment Variables, Production + Preview) and redeploy.
-const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
+// GA4 Measurement ID for the "SenSEOza AI digital solutions" web stream.
+// A Measurement ID is public (it ships in every page that uses GA4), so it is
+// kept here; NEXT_PUBLIC_GA_ID in Vercel overrides it if the stream changes.
+const GA_ID = process.env.NEXT_PUBLIC_GA_ID || "G-M8BL4D2235";
+// Clarity loads only when NEXT_PUBLIC_CLARITY_ID is set in Vercel.
 const CLARITY_ID = process.env.NEXT_PUBLIC_CLARITY_ID;
 
 let loaded = false;
@@ -24,8 +26,11 @@ function loadAnalytics() {
     document.head.appendChild(script);
 
     window.dataLayer = window.dataLayer || [];
-    window.gtag = function gtag(...args: unknown[]) {
-      window.dataLayer.push(args);
+    // gtag.js only reads the real `arguments` object from the dataLayer; a
+    // plain array (e.g. from rest params) is ignored and no hits are sent.
+    window.gtag = function gtag() {
+      // eslint-disable-next-line prefer-rest-params
+      window.dataLayer.push(arguments);
     };
     window.gtag("js", new Date());
     window.gtag("config", GA_ID);
